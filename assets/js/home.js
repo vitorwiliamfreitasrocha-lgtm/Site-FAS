@@ -8,30 +8,36 @@
   FAS.textos({
     pt: { seeGame: 'Ver jogo', ourGames: 'Nossos jogos', hint: '← → para navegar · Enter para abrir', hintM: 'Deslize para trocar · toque para abrir',
       soon: 'Em breve', priceLabel: 'Preço', platforms: 'Plataformas', getIt: 'Onde jogar', storesSoon: 'Links das lojas em breve.', screens: 'Cenas do jogo',
-      bKicker: 'Bastidores', bTitle: 'No que estamos trabalhando', bText: 'Atualizações, novos jogos e o dia a dia do estúdio. Acompanhe cada etapa até chegar no seu celular.',
+      bKicker: 'Bastidores', bTitle: 'No que estamos trabalhando', bText: 'Atualizações, novos jogos e o dia a dia do estúdio. Acompanhe cada etapa até chegar no seu celular ou PC.',
       watch: 'Assistir', trKicker: 'Trailers & prévias', trTitle: 'Veja os jogos em movimento', trailer: 'Trailer', preview: 'Prévia', gameplay: 'Gameplay',
       abKicker: 'Quem somos', abTitle: 'Um estúdio pequeno, com um mascote grande',
       abText: 'A Flying Apollo Studios é um estúdio independente de jogos. Fazemos jogos para celular e PC que são fáceis de começar e difíceis de largar. O Apollo, nosso pomerânia, aprova cada build.',
       fGames: 'jogos publicados', fPlat: 'plataformas', fWip: 'projetos em andamento',
       nlTitle: 'Novidades antes de todo mundo', nlText: 'Prévias, datas de lançamento e acesso antecipado a betas. Um e-mail por mês, no máximo.',
       nlBtn: 'Inscrever', nlDone: 'Inscrito ✓', nlNote: 'Sem spam. Cancele quando quiser.', nlOk: 'Pronto! Você vai receber nossa próxima edição.',
-      nlErr: 'Digite um e-mail válido.', noVideo: 'Vídeo ainda não publicado.', coverSoon: 'Capa em breve' },
+      nlErr: 'Digite um e-mail válido.', noVideo: 'Vídeo ainda não publicado.', coverSoon: 'Capa em breve',
+      statusLabel: 'Situação', read: 'Ler', gamePage: 'Conhecer o jogo', watchTrailer: 'Ver o trailer',
+      paKicker: 'Novo jogo', paTitle: 'Projeto Além', paText: 'Estamos fazendo um jogo de espaço aberto. Você vive a aventura que quiser e constrói as naves, bases e mecanismos que imaginar.',
+      paC1: 'Construa', paC1t: 'Naves, bases e veículos, bloco por bloco, por fora e por dentro.', paC2: 'Explore', paC2t: 'Do espaço ao chão do deserto, com estações e asteroides no caminho.', paC3: 'Enfrente', paC3t: 'Piratas, naves enormes e o estrago que cada tiro deixa.', paCredit: 'Imagem do céu:' },
     en: { seeGame: 'View game', ourGames: 'Our games', hint: '← → to browse · Enter to open', hintM: 'Swipe to switch · tap to open',
       soon: 'Coming soon', priceLabel: 'Price', platforms: 'Platforms', getIt: 'Where to play', storesSoon: 'Store links coming soon.', screens: 'Screenshots',
-      bKicker: 'Behind the scenes', bTitle: 'What we are working on', bText: 'Updates, new games and everyday life at the studio. Follow every step until it lands on your phone.',
+      bKicker: 'Behind the scenes', bTitle: 'What we are working on', bText: 'Updates, new games and everyday life at the studio. Follow every step until it lands on your phone or PC.',
       watch: 'Watch', trKicker: 'Trailers & previews', trTitle: 'See the games in motion', trailer: 'Trailer', preview: 'Preview', gameplay: 'Gameplay',
       abKicker: 'Who we are', abTitle: 'A small studio with a big mascot',
       abText: 'Flying Apollo Studios is an independent game studio. We make mobile and PC games that are easy to pick up and hard to put down. Apollo, our pomeranian, signs off on every build.',
       fGames: 'games released', fPlat: 'platforms', fWip: 'projects in progress',
       nlTitle: 'News before everyone else', nlText: 'Previews, release dates and early beta access. One email a month, at most.',
       nlBtn: 'Subscribe', nlDone: 'Subscribed ✓', nlNote: 'No spam. Unsubscribe anytime.', nlOk: 'Done! You will get our next issue.',
-      nlErr: 'Enter a valid email.', noVideo: 'Video not published yet.', coverSoon: 'Cover coming soon' }
+      nlErr: 'Enter a valid email.', noVideo: 'Video not published yet.', coverSoon: 'Cover coming soon',
+      statusLabel: 'Status', read: 'Read', gamePage: 'About the game', watchTrailer: 'Watch the trailer',
+      paKicker: 'New game', paTitle: 'Projeto Além', paText: 'We are making an open space game. Live whatever adventure you like and build the ships, bases and machinery you can think of.',
+      paC1: 'Build', paC1t: 'Ships, bases and vehicles, block by block, inside and out.', paC2: 'Explore', paC2t: 'From space down to the desert floor, with stations and asteroids along the way.', paC3: 'Fight', paC3t: 'Pirates, huge ships and the damage every shot leaves behind.', paCredit: 'Sky imagery:' }
   });
 
   var ativo = 0, aberto = null, ultimoHover = 0, scr, video = null;
   var L = function () { return FAS.lang; };
   var loc = function (g) { return g[L()] || g.pt; };
-  var plataformas = function (g) { return Object.keys(g.stores).map(function (s) { return STORES[s].plat; }).join(' · '); };
+  var plataformas = function (g) { return g.plataforma || Object.keys(g.stores).map(function (s) { return STORES[s].plat; }).join(' · '); };
   var num = function (i) { return String(i + 1).padStart(2, '0') + ' / ' + String(GAMES.length).padStart(2, '0'); };
   // aspas simples: o valor vai dentro de style="..." (aspas duplas fechariam o atributo)
   var urlImg = function (u) { return "url('" + String(u).replace(/["'\\\n<>]/g, '') + "')"; };
@@ -97,14 +103,16 @@
       '<div class="detalhe-grade"><div class="detalhe-arte"><div class="glow" style="background-image:' + urlImg(g.icon) + '"></div>' +
       '<div class="icone" role="img" aria-label="' + FAS.esc(g.name) + '" style="background-image:' + urlImg(g.icon) + '"></div></div>' +
       '<div class="detalhe-info"><h2 class="silk" id="detNome">' + FAS.esc(g.name) + '</h2><p>' + FAS.esc(t.desc) + '</p>' +
-      '<div class="info-cards"><div><span class="rotulo">' + FAS.esc(FAS.t('priceLabel')) + '</span><b>' + FAS.esc(t.price) + '</b><small>' + FAS.esc(t.priceNote) + '</small></div>' +
+      '<div class="info-cards"><div><span class="rotulo">' + FAS.esc(FAS.t(g.emDev ? 'statusLabel' : 'priceLabel')) + '</span><b>' + FAS.esc(t.price) + '</b><small>' + FAS.esc(t.priceNote) + '</small></div>' +
       '<div><span class="rotulo">' + FAS.esc(FAS.t('platforms')) + '</span><b>' + FAS.esc(plataformas(g)) + '</b><small>' + FAS.esc(t.rating) + '</small></div></div>' +
-      '<div style="display:flex;flex-direction:column;gap:10px"><span class="rotulo">' + FAS.esc(FAS.t('getIt')) + '</span>' +
+      '<div style="display:flex;flex-direction:column;gap:10px">' + (g.emDev ? '' : '<span class="rotulo">' + FAS.esc(FAS.t('getIt')) + '</span>') +
       (lojas.length ? '<div class="lojas">' + lojas.map(function (s) {
         var st = STORES[s];
         return '<a class="loja" href="' + FAS.esc(g.stores[s]) + '" target="_blank" rel="noopener"><i>' + st.mark + '</i><span><small>' +
           FAS.esc(st[L()]) + '</small><b>' + st.name + '</b></span></a>';
-      }).join('') + '</div>' : '<span style="font-size:14px;color:var(--t55)">' + FAS.esc(FAS.t('storesSoon')) + '</span>') +
+      }).join('') + '</div>' : g.emDev ? '' : '<span style="font-size:14px;color:var(--t55)">' + FAS.esc(FAS.t('storesSoon')) + '</span>') +
+      (g.pagina ? '<div class="hero-acoes" style="margin-top:8px"><a class="btn btn-branco" href="' + FAS.esc(g.pagina) + '">' + FAS.esc(FAS.t('gamePage')) + ' →</a>' +
+        '<a class="btn btn-contorno" href="' + FAS.esc(g.pagina) + '#trailer">' + FAS.esc(FAS.t('watchTrailer')) + '</a></div>' : '') +
       '</div></div></div>' +
       (shots.length ? '<div style="margin-top:48px;display:flex;flex-direction:column;gap:14px"><span class="rotulo">' + FAS.esc(FAS.t('screens')) +
         '</span><div class="cenas">' + shots.map(function (s) { return '<div style="background-image:' + urlImg(s) + '"></div>'; }).join('') + '</div></div>' : '');
@@ -123,7 +131,7 @@
   }
 
   // ---------- video ----------
-  function abrirVideo(titulo, yt) {
+  function abrirVideo(titulo, yt, arquivo, capa) {
     video = true;
     $('videoTitulo').textContent = titulo;
     var tela = $('videoTela');
@@ -136,6 +144,13 @@
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       tela.appendChild(f);
+    } else if (arquivo) {
+      var v = document.createElement('video');
+      v.src = arquivo; v.controls = true; v.autoplay = true; v.playsInline = true;
+      if (capa) v.poster = capa;
+      v.setAttribute('aria-label', titulo);
+      tela.appendChild(v);
+      v.focus();
     } else {
       tela.innerHTML = '<span class="mono" style="font-size:13px;color:var(--t55);text-align:center;padding:20px">' + FAS.esc(FAS.t('noVideo')) + '</span>';
     }
@@ -153,10 +168,13 @@
   function pintarSecoes() {
     var d = C.DEVLOG, wip = C.WIP || [], trailers = C.TRAILERS || [];
     var n = 1;
+    $('paNum').textContent = String(n++).padStart(2, '0');
     $('bastidores').hidden = !(d || wip.length);
     if (!$('bastidores').hidden) {
-      n++;
+      $('bNum').textContent = String(n++).padStart(2, '0');
       $('devlog').hidden = !d;
+      $('devlogAcao').textContent = FAS.t(d.pagina ? 'read' : 'watch');
+      $('devlogPlay').querySelector('.tri').hidden = !!d.pagina;
       $('devlogRotulo').textContent = d.label;
       $('devlogTitulo').textContent = d[L()] || d.pt;
       var capa = $('devlogCapa');
@@ -166,7 +184,7 @@
         var tx = w[L()] || w.pt;
         return '<div class="wip-item"><span class="icone-jogo"' + (w.icon ? ' style="background-image:' + urlImg(w.icon) + '"' : '') + '>' + (w.icon ? '' : '?') + '</span>' +
           '<span class="wip-meio"><span class="rotulo" style="letter-spacing:.1em">' + FAS.esc(w.game) + '</span><b>' + FAS.esc(tx[0]) + '</b>' +
-          '<span class="barra"><i style="width:' + Math.max(0, Math.min(100, +w.pct || 0)) + '%"></i></span></span>' +
+          (w.pct == null ? '' : '<span class="barra"><i style="width:' + Math.max(0, Math.min(100, +w.pct || 0)) + '%"></i></span>') + '</span>' +
           '<span class="wip-etapa">' + FAS.esc(tx[1]) + '</span></div>';
       }).join('');
     }
@@ -183,7 +201,7 @@
     $('nlNum').textContent = String(n).padStart(2, '0');
     var plats = {};
     GAMES.forEach(function (g) { Object.keys(g.stores).forEach(function (s) { plats[s] = 1; }); });
-    var fatos = [[GAMES.length, 'fGames'], [Object.keys(plats).length, 'fPlat']];
+    var fatos = [[GAMES.filter(function (g) { return !g.emDev; }).length, 'fGames'], [Object.keys(plats).length, 'fPlat']];
     if (wip.length) fatos.push([wip.length, 'fWip']);
     $('fatos').innerHTML = fatos.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + FAS.esc(FAS.t(f[1])) + '</span></div>'; }).join('');
     FAS.revelar();
@@ -287,14 +305,19 @@
     $('videoModal').addEventListener('click', function (e) {
       if (e.target === $('videoModal') || e.target.closest('[data-fechar-video]')) fecharVideo();
     });
+    $('paPlay').addEventListener('click', function () {
+      var t = C.TRAILERS.filter(function (x) { return x.game === 'Projeto Além'; })[0];
+      abrirVideo('Projeto Além · ' + FAS.t('trailer'), t.youtube, t.arquivo, t.cover);
+    });
     $('devlogPlay').addEventListener('click', function () {
-      abrirVideo(C.DEVLOG.label + ' · ' + (C.DEVLOG[L()] || C.DEVLOG.pt), C.DEVLOG.youtube);
+      if (C.DEVLOG.pagina) { location.href = C.DEVLOG.pagina; return; }
+      abrirVideo(C.DEVLOG.label + ' · ' + (C.DEVLOG[L()] || C.DEVLOG.pt), C.DEVLOG.youtube, C.DEVLOG.arquivo);
     });
     $('trailerLista').addEventListener('click', function (e) {
       var b = e.target.closest('[data-trailer]');
       if (!b) return;
       var v = C.TRAILERS[+b.getAttribute('data-trailer')];
-      abrirVideo(v.game + ' · ' + FAS.t(v.kind), v.youtube);
+      abrirVideo(v.game + ' · ' + FAS.t(v.kind), v.youtube, v.arquivo, v.cover);
     });
     $('nlForm').addEventListener('submit', inscrever);
     $('nlEmail').addEventListener('input', function () { if (nlEstado !== 'idle') { nlEstado = 'idle'; pintarNews(); } });

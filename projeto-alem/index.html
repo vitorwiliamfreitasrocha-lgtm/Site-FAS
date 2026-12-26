@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="fas-titulo" content="paTitulo">
+<title>Projeto Além · Flying Apollo Studios</title>
+<meta name="description" content="Projeto Além é o novo jogo da Flying Apollo Studios: espaço aberto para viver suas aventuras e construir as naves, bases e mecanismos que quiser. Em desenvolvimento para PC.">
+<link rel="canonical" href="https://www.fastudios.com.br/projeto-alem/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.fastudios.com.br/projeto-alem/">
+<meta property="og:title" content="Projeto Além">
+<meta property="og:description" content="Um jogo de espaço aberto para construir naves, bases e o que mais você inventar. Em desenvolvimento para PC.">
+<meta property="og:image" content="https://www.fastudios.com.br/assets/img/projeto-alem/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04050A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261226a">
+<link rel="stylesheet" href="/assets/css/projeto-alem.css?v=20261226a">
+<script src="/assets/js/config.js?v=20261226a" defer></script>
+<script src="/assets/js/comum.js?v=20261226a" defer></script>
+<script src="/assets/js/projeto-alem.js?v=20261226a" defer></script>
+</head>
+<body>
+<!-- Português fica aqui no HTML; o inglês, em assets/js/projeto-alem.js (mesmas chaves data-t). -->
+<section class="pa-hero">
+  <div class="pa-hero-fundo" id="paFundo"></div>
+  <div class="pa-hero-sombra"></div>
+  <header class="topo" id="topo"></header>
+  <div class="pa-hero-texto">
+    <span class="kicker" data-t="paKicker">Novo jogo · em desenvolvimento</span>
+    <h1 class="silk">Projeto Além</h1>
+    <p data-t="paLead">Um jogo de espaço aberto. Você monta a sua nave, escolhe para onde ir e resolve o que fazer quando chegar lá.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-branco" href="#trailer" id="paVerTrailer"><span class="tri tri-escuro"></span><span data-t="paWatch">Ver o trailer</span></a>
+      <span class="pill-preco"><span class="ponto"></span><span data-t="paPlat">Em desenvolvimento para PC</span></span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="secao" id="trailer">
+    <div class="secao-cab" data-reveal>
+      <div><span class="kicker" data-t="paTrKicker">Trailer</span><h2 class="h2" data-t="paTrTitle">Quase três minutos lá fora</h2></div>
+      <p data-t="paTrText">Um resgate no deserto, um asteroide solto em cima de uma base e uma briga entre duas naves enormes. Tudo gravado dentro do jogo.</p>
+    </div>
+    <video class="pa-video" id="paVideo" controls playsinline preload="none" poster="/assets/img/projeto-alem/capa-trailer.webp">
+      <source src="/assets/video/projeto-alem-trailer.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section class="secao" id="jogo">
+    <div class="pa-intro" data-reveal>
+      <h2 class="h2" data-t="paInTitle">O espaço é seu para mexer</h2>
+      <div>
+        <p data-t="paIn1">No Projeto Além não existe um caminho certo. Dá para passar a noite inteira montando uma nave, sair minerando asteroide, abrir uma base no meio do deserto ou aceitar um serviço numa estação e ver no que dá.</p>
+        <p data-t="paIn2">Tudo é feito de blocos: casco, motor, tanque, porta, cama, canhão. Você encaixa, liga na energia e usa. Se bater, quebra onde bateu, e o conserto fica por sua conta.</p>
+      </div>
+    </div>
+
+    <div class="pa-linha" data-reveal>
+      <figure><img src="/assets/img/projeto-alem/construir.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Nave Pioneira pousada no deserto" data-t-alt="paAlt1"></figure>
+      <div><span class="kicker" data-t="paF1k">Construção</span><h3 data-t="paF1t">Naves, bases e carros de seis rodas</h3>
+        <p data-t="paF1p">Comece por uma cabine com motor e vá aumentando. Por dentro cabe o que você quiser: ponte de comando, dormitório, oficina, cozinha. E, se gostou do resultado, salve o projeto para usar de novo.</p></div>
+    </div>
+    <div class="pa-linha" data-reveal>
+      <figure><img src="/assets/img/projeto-alem/mecanismos.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Ponte de comando com painéis e telas" data-t-alt="paAlt2"></figure>
+      <div><span class="kicker" data-t="paF2k">Mecanismos</span><h3 data-t="paF2t">Coisas que funcionam de verdade</h3>
+        <p data-t="paF2p">Rotores, painéis solares que abrem, travas magnéticas, tubulação levando minério até a refinaria. Junte tudo num painel de botões e deixe a base trabalhando. Tem até uma sonda que conserta a nave sozinha.</p></div>
+    </div>
+    <div class="pa-linha" data-reveal>
+      <figure><img src="/assets/img/projeto-alem/explorar.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Base no planeta deserto, entre paredões de rocha" data-t-alt="paAlt3"></figure>
+      <div><span class="kicker" data-t="paF3k">Exploração</span><h3 data-t="paF3t">Do espaço ao chão, sem tela de carregamento</h3>
+        <p data-t="paF3p">Você sai da órbita, atravessa a atmosfera e pousa. O terreno pode ser escavado e guarda a marca do que caiu nele. Pelo caminho há asteroides, estações, postos e gente pedindo socorro no rádio.</p></div>
+    </div>
+    <div class="pa-linha" data-reveal>
+      <figure><img src="/assets/img/projeto-alem/combate.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Nave capital disparando uma salva de canhões" data-t-alt="paAlt4"></figure>
+      <div><span class="kicker" data-t="paF4k">Combate</span><h3 data-t="paF4t">Quando a conversa não resolve</h3>
+        <p data-t="paF4p">Torretas, mísseis, laser, canhões e escudo. Cada tiro arranca pedaço, e uma nave pode partir ao meio. Se preferir ficar longe disso, uma boa rota e motor de sobra também contam.</p></div>
+    </div>
+  </section>
+
+  <section class="secao" id="galeria">
+    <div data-reveal style="display:flex;flex-direction:column;gap:16px">
+      <span class="kicker" data-t="paGaKicker">Imagens</span>
+      <h2 class="h2" data-t="paGaTitle">Fotos tiradas no jogo</h2>
+    </div>
+    <div class="pa-galeria" id="paGaleria"></div>
+  </section>
+
+  <section class="secao secao-ultima">
+    <div class="pa-pe" data-reveal>
+      <a class="pa-artigo" href="/projeto-alem/diario/">
+        <img src="/assets/img/projeto-alem/diario-p.webp" width="800" height="450" loading="lazy" decoding="async" alt="">
+        <span><span class="rotulo" data-t="paDiKicker">Diário de desenvolvimento</span><b data-t="paDiTitle">Como gravamos o trailer</b><span class="azul"><span data-t="paDiLink">Ler</span> →</span></span>
+      </a>
+      <div class="pa-status">
+        <h2 class="h2" data-t="paStTitle">Quando sai?</h2>
+        <p data-t="paStText">Ainda não temos data. O jogo está em desenvolvimento e muita coisa do que aparece aqui vai mudar até o lançamento. Quem assina a newsletter fica sabendo primeiro.</p>
+        <a class="btn btn-branco" href="/#newsletter" data-t="paStBtn">Receber novidades</a>
+      </div>
+    </div>
+    <p class="pa-credito"><span data-t="paCredit">Imagem do céu:</span> NASA/Goddard Space Flight Center Scientific Visualization Studio (Deep Star Maps 2020). Gaia DR2: ESA/Gaia/DPAC.</p>
+  </section>
+</main>
+
+<footer id="rodape"></footer>
+
+<div class="overlay video-overlay" id="fotoModal" role="dialog" aria-modal="true" aria-labelledby="fotoLegenda">
+  <div class="pa-foto">
+    <div><span id="fotoLegenda"></span><button type="button" class="btn-esc" data-fechar-foto>ESC · <span data-t="close"></span></button></div>
+    <img id="fotoImg" alt="">
+    <div><button type="button" class="btn-esc" data-foto="-1" data-t-aria="paPrev">←</button><span class="mono" id="fotoNum"></span><button type="button" class="btn-esc" data-foto="1" data-t-aria="paNext">→</button></div>
+  </div>
+</div>
+</body>
+</html>

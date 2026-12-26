@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://haz.tail5f7589.ts.net; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Flying Apollo Studios</title>
-<meta name="description" content="Flying Apollo Studios: estúdio independente de jogos para celular e PC. Independent mobile and PC game studio.">
+<meta name="description" content="Flying Apollo Studios: estúdio independente de jogos para celular e PC. Conheça o Projeto Além, nosso novo jogo de espaço aberto. Independent mobile and PC game studio.">
 <meta property="og:title" content="Flying Apollo Studios">
 <meta property="og:description" content="Estúdio independente de jogos para celular e PC.">
 <meta property="og:image" content="https://www.fastudios.com.br/assets/img/logo-apollo.png">
@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="/assets/img/logo-apollo-t.png" fetchpriority="high">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261019a">
-<script src="/assets/js/config.js?v=20261019a" defer></script>
-<script src="/assets/js/conteudo.js?v=20261019a" defer></script>
-<script src="/assets/js/comum.js?v=20261019a" defer></script>
-<script src="/assets/js/home.js?v=20261019a" defer></script>
+<link rel="preload" as="image" href="/assets/img/projeto-alem/hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261226a">
+<script src="/assets/js/config.js?v=20261226a" defer></script>
+<script src="/assets/js/conteudo.js?v=20261226a" defer></script>
+<script src="/assets/js/comum.js?v=20261226a" defer></script>
+<script src="/assets/js/home.js?v=20261226a" defer></script>
 </head>
 <body>
 <section class="hero" id="hero" aria-label="Flying Apollo Studios">
@@ -51,9 +51,27 @@
 </section>
 
 <main>
+  <section class="secao" id="projeto-alem">
+    <div class="secao-cab" data-reveal>
+      <div><span class="kicker"><span id="paNum">01</span> · <span data-t="paKicker"></span></span><h2 class="h2" data-t="paTitle"></h2></div>
+      <p data-t="paText"></p>
+    </div>
+    <button type="button" class="novo-capa" id="paPlay" data-reveal>
+      <img src="/assets/img/projeto-alem/capa-trailer.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      <span class="novo-play"><span class="btn-play"><i></i></span><span data-t="watchTrailer"></span></span>
+    </button>
+    <div class="novo-cards">
+      <a href="/projeto-alem/" data-reveal><img src="/assets/img/projeto-alem/construir-p.webp" width="800" height="450" loading="lazy" decoding="async" alt=""><b data-t="paC1"></b><span data-t="paC1t"></span></a>
+      <a href="/projeto-alem/" data-reveal><img src="/assets/img/projeto-alem/explorar-p.webp" width="800" height="450" loading="lazy" decoding="async" alt=""><b data-t="paC2"></b><span data-t="paC2t"></span></a>
+      <a href="/projeto-alem/" data-reveal><img src="/assets/img/projeto-alem/combate-p.webp" width="800" height="450" loading="lazy" decoding="async" alt=""><b data-t="paC3"></b><span data-t="paC3t"></span></a>
+    </div>
+    <div class="novo-fim"><a class="btn btn-branco" href="/projeto-alem/"><span data-t="gamePage"></span> <span class="mono">→</span></a>
+      <span class="novo-credito"><span data-t="paCredit"></span> NASA/Goddard Space Flight Center Scientific Visualization Studio (Deep Star Maps 2020). Gaia DR2: ESA/Gaia/DPAC.</span></div>
+  </section>
+
   <section class="secao" id="bastidores" hidden>
     <div class="secao-cab" data-reveal>
-      <div><span class="kicker">01 · <span data-t="bKicker"></span></span><h2 class="h2" data-t="bTitle"></h2></div>
+      <div><span class="kicker"><span id="bNum">02</span> · <span data-t="bKicker"></span></span><h2 class="h2" data-t="bTitle"></h2></div>
       <p data-t="bText"></p>
     </div>
     <div class="grade-2">
@@ -61,7 +79,7 @@
         <div class="capa capa-vazia" id="devlogCapa"></div>
         <div class="devlog-rodape">
           <span><span class="rotulo" id="devlogRotulo"></span><b id="devlogTitulo"></b></span>
-          <button type="button" class="btn-assistir" id="devlogPlay"><span class="tri"></span><span data-t="watch"></span></button>
+          <button type="button" class="btn-assistir" id="devlogPlay"><span class="tri"></span><span id="devlogAcao"></span></button>
         </div>
       </div>
       <div class="wip" data-reveal id="wip"></div>

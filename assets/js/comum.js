@@ -58,13 +58,13 @@
   FAS.aplicarTextos = aplicarTextos;
 
   FAS.textos({
-    pt: { navGames: 'Jogos', navUser: 'Área do Usuário', navCollab: 'Área do Colaborador', terms: 'Termos de Uso',
+    pt: { navGames: 'Jogos', navAlem: 'Projeto Além', navUser: 'Área do Usuário', navCollab: 'Área do Colaborador', terms: 'Termos de Uso',
       privacy: 'Política de Privacidade', legal: 'Legal', support: 'Suporte', openTicket: 'Abrir um ticket',
       about: 'Estúdio independente de jogos. Feito com carinho, com um pomerânia supervisionando.',
       close: 'Fechar', menu: 'Menu', rights: 'Todos os direitos reservados.',
       errRede: 'Não foi possível falar com o servidor. Tente de novo em instantes.',
       errMuitas: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' },
-    en: { navGames: 'Games', navUser: 'Player Area', navCollab: 'Team Area', terms: 'Terms of Use',
+    en: { navGames: 'Games', navAlem: 'Projeto Além', navUser: 'Player Area', navCollab: 'Team Area', terms: 'Terms of Use',
       privacy: 'Privacy Policy', legal: 'Legal', support: 'Support', openTicket: 'Open a ticket',
       about: 'Independent game studio. Made with care, supervised by a pomeranian.',
       close: 'Close', menu: 'Menu', rights: 'All rights reserved.',
@@ -87,13 +87,13 @@
 
   FAS.montarTopo = function (el, ativo) {
     if (!el) return;
-    var links = [['/#jogos', 'navGames', 'jogos'], ['/usuario/', 'navUser', 'usuario'], ['/colaborador/', 'navCollab', 'colaborador']];
+    var links = [['/#jogos', 'navGames', 'jogos'], ['/projeto-alem/', 'navAlem', 'alem'], ['/usuario/', 'navUser', 'usuario'], ['/colaborador/', 'navCollab', 'colaborador']];
     el.innerHTML = FAS.marca() +
       '<nav class="nav" aria-label="Principal">' + links.map(function (l) {
         return '<a href="' + l[0] + '" data-t="' + l[1] + '"' + (ativo === l[2] ? ' aria-current="page"' : '') + '></a>';
       }).join('') + botoesIdioma() + '</nav>' +
       '<button type="button" class="hamb" data-abrir-menu data-t-aria="menu" aria-expanded="false" aria-controls="menuMob"><span></span><span></span><span></span></button>';
-    var todos = [['/', 'navGames'], ['/usuario/', 'navUser'], ['/colaborador/', 'navCollab'], ['/termos/', 'terms'], ['/privacidade/', 'privacy']];
+    var todos = [['/', 'navGames'], ['/projeto-alem/', 'navAlem'], ['/usuario/', 'navUser'], ['/colaborador/', 'navCollab'], ['/termos/', 'terms'], ['/privacidade/', 'privacy']];
     var menu = document.createElement('div');
     menu.className = 'menu-mob';
     menu.id = 'menuMob';
@@ -103,7 +103,7 @@
       '<span class="marca-texto">Flying Apollo<br><span>Studios</span></span>' +
       '<button type="button" class="fechar" data-fechar-menu data-t-aria="close">×</button></div>' +
       '<nav>' + todos.map(function (l, i) {
-        return '<a href="' + l[0] + '"' + (i > 2 ? ' class="menor"' : '') + ' style="transition-delay:' + (i * 0.05) + 's"><span>0' + (i + 1) + '</span><em data-t="' + l[1] + '" style="font-style:normal"></em></a>';
+        return '<a href="' + l[0] + '"' + (i > 3 ? ' class="menor"' : '') + ' style="transition-delay:' + (i * 0.05) + 's"><span>0' + (i + 1) + '</span><em data-t="' + l[1] + '" style="font-style:normal"></em></a>';
       }).join('') + '</nav>' +
       '<div class="menu-mob-rodape">' + botoesIdioma('idioma-grande') +
       '<a href="mailto:' + FAS.esc(CFG.email) + '">' + FAS.esc(CFG.email) + '</a></div>';

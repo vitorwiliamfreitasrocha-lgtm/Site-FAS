@@ -5,7 +5,19 @@
 
   // Link de cada loja por jogo. Botao sem link nao aparece no site.
   // Ex.: play: 'https://play.google.com/store/apps/details?id=com.flyingapollo.raremin'
+  // emDev: true = jogo ainda não lançado (não conta em "jogos publicados"). plataforma: texto fixo quando ainda não há loja.
+  // pagina: endereço da página própria do jogo.
   var GAMES = [
+    { id: 'projeto-alem', name: 'Projeto Além', icon: '/assets/img/projeto-alem/icone.webp',
+      scene: '/assets/img/projeto-alem/hero.webp',
+      shots: ['/assets/img/projeto-alem/construir.webp', '/assets/img/projeto-alem/explorar.webp', '/assets/img/projeto-alem/combate.webp'],
+      stores: {}, emDev: true, plataforma: 'PC', pagina: '/projeto-alem/',
+      pt: { genre: 'Espaço aberto · Construção', tagline: 'Monte sua nave, escolha um rumo e viva a sua aventura. O espaço está aberto.',
+        desc: 'Nosso novo jogo se passa num espaço aberto, sem caminho obrigatório. Você constrói as naves, as bases e os mecanismos que quiser, bloco por bloco, e sai por aí: minerar, negociar, socorrer alguém ou comprar uma briga.',
+        price: 'Em desenvolvimento', priceNote: 'Ainda sem data de lançamento', rating: 'Primeiro no computador' },
+      en: { genre: 'Open space · Building', tagline: 'Build your ship, pick a heading and live your own adventure. Space is wide open.',
+        desc: 'Our new game takes place in open space, with no set path. You build the ships, bases and machinery you want, block by block, and head out: mine, trade, rescue someone or pick a fight.',
+        price: 'In development', priceNote: 'No release date yet', rating: 'On computers first' } },
     { id: 'fallstate', name: 'Fallstate: Claim the World', icon: '/assets/img/games/fallstate-icon.png',
       scene: null, shots: [],
       stores: { play: '', apple: '' },
@@ -43,22 +55,25 @@
     steam: { name: 'Steam', mark: 'S', plat: 'PC', pt: 'Disponível na', en: 'Available on' }
   };
 
-  // youtube: so o ID do video (ex.: 'dQw4w9WgXcQ'). cover: capa 16:9 opcional.
-  var DEVLOG = { youtube: null, cover: null, label: 'Devlog #07',
-    pt: 'Construindo o Bioma Vulcânico', en: 'Building the Volcanic Biome' };
+  // youtube: so o ID do video (ex.: 'dQw4w9WgXcQ'). arquivo: video .mp4 do proprio site (usado se nao houver youtube). cover: capa 16:9 opcional.
+  // DEVLOG com `pagina` vira artigo: o botao mostra "Ler" e abre a pagina.
+  // Anterior (sem capa nem video): label 'Devlog #07', pt 'Construindo o Bioma Vulcânico', en 'Building the Volcanic Biome'.
+  var DEVLOG = { youtube: null, cover: '/assets/img/projeto-alem/diario.webp', pagina: '/projeto-alem/diario/', label: 'Projeto Além',
+    pt: 'Como gravamos o trailer', en: 'How we recorded the trailer' };
   var TRAILERS = [
+    { game: 'Projeto Além', kind: 'trailer', youtube: null, arquivo: '/assets/video/projeto-alem-trailer.mp4', cover: '/assets/img/projeto-alem/capa-trailer.webp' },
     { game: 'Fallstate: Claim the World', kind: 'trailer', youtube: null, cover: null },
     { game: 'Rare Minerals Inc.', kind: 'gameplay', youtube: null, cover: null },
     { game: 'Shelf & Sell', kind: 'preview', youtube: null, cover: null }
   ];
 
   // Projetos publicos (secao Bastidores): [titulo, etapa] em cada idioma e progresso em %.
-  // Textos vindos do design: ajuste para o andamento real.
+  // Textos vindos do design: ajuste para o andamento real. Sem `pct`, a barra nao aparece.
   var WIP = [
+    { game: 'Projeto Além', icon: '/assets/img/projeto-alem/icone.webp', pt: ['Novo jogo de espaço aberto', 'Em desenvolvimento'], en: ['New open space game', 'In development'] },
     { game: 'Rare Minerals Inc.', icon: '/assets/img/games/rare-minerals-icon.png', pt: ['Versão 2.0 · Bioma Vulcânico', 'Beta'], en: ['Version 2.0 · Volcanic Biome', 'Beta'], pct: 82 },
     { game: 'Fallstate', icon: '/assets/img/games/fallstate-icon.png', pt: ['Atualização 1.4 · Alianças', 'Produção'], en: ['Update 1.4 · Alliances', 'Production'], pct: 64 },
     { game: 'Shelf & Sell', icon: '/assets/img/games/shelf-and-sell-icon.png', pt: ['Chegando ao PC pela Steam', 'Alpha'], en: ['Coming to PC on Steam', 'Alpha'], pct: 45 },
-    { game: '???', icon: null, pt: ['Novo jogo · em segredo', 'Protótipo'], en: ['New game · top secret', 'Prototype'], pct: 20 }
   ];
 
   window.FAS_CONTEUDO = { GAMES: GAMES, STORES: STORES, DEVLOG: DEVLOG, TRAILERS: TRAILERS, WIP: WIP };
