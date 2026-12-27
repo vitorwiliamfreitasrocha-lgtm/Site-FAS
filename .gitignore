@@ -1,0 +1,10 @@
+# Protótipos do Claude Design e pacotes: ficam só neste PC (o GitHub Pages publicaria tudo)
+Flying Apollo Studios site/
+Flying Apollo Studios site.zip
+design_handoff_flying_apollo_site/
+*.zip
+Thumbs.db
+desktop.ini
+
+# Anotações internas
+MUDANCAS.md
