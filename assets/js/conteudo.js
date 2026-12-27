@@ -8,6 +8,16 @@
   // emDev: true = jogo ainda não lançado (não conta em "jogos publicados"). plataforma: texto fixo quando ainda não há loja.
   // pagina: endereço da página própria do jogo.
   var GAMES = [
+    { id: 'nova-era', name: 'Nova Era: Land of Empires', icon: '/assets/img/nova-era/icone.webp',
+      scene: '/assets/img/nova-era/hero.webp',
+      shots: ['/assets/img/nova-era/vila.webp', '/assets/img/nova-era/eras.webp', '/assets/img/nova-era/cerco.webp'],
+      stores: {}, emDev: true, plataforma: 'PC', pagina: '/nova-era/',
+      pt: { genre: 'Estratégia em tempo real', tagline: 'Comece com uma vila, atravesse três eras e defenda o que você construiu.',
+        desc: 'Você cuida de uma vila medieval até ela virar uma cidade dos anos 1940. Plante, construa, treine tropas e aguente o cerco, jogando contra o computador ou com amigos. Dá para comandar do alto ou descer e controlar o herói.',
+        price: 'Em desenvolvimento', priceNote: 'Ainda sem data de lançamento', rating: 'Primeiro no computador' },
+      en: { genre: 'Real-time strategy', tagline: 'Start with a village, live through three eras and defend what you built.',
+        desc: 'Look after a medieval village until it becomes a 1940s city. Farm, build, train troops and hold out through the siege, against the computer or with friends. Command from above, or step down and control the hero.',
+        price: 'In development', priceNote: 'No release date yet', rating: 'On computers first' } },
     { id: 'projeto-alem', name: 'Projeto Além', icon: '/assets/img/projeto-alem/icone.webp',
       scene: '/assets/img/projeto-alem/hero.webp',
       shots: ['/assets/img/projeto-alem/construir.webp', '/assets/img/projeto-alem/explorar.webp', '/assets/img/projeto-alem/combate.webp'],
@@ -58,9 +68,11 @@
   // youtube: so o ID do video (ex.: 'dQw4w9WgXcQ'). arquivo: video .mp4 do proprio site (usado se nao houver youtube). cover: capa 16:9 opcional.
   // DEVLOG com `pagina` vira artigo: o botao mostra "Ler" e abre a pagina.
   // Anterior (sem capa nem video): label 'Devlog #07', pt 'Construindo o Bioma Vulcânico', en 'Building the Volcanic Biome'.
-  var DEVLOG = { youtube: null, cover: '/assets/img/projeto-alem/diario.webp', pagina: '/projeto-alem/diario/', label: 'Projeto Além',
-    pt: 'Como gravamos o trailer', en: 'How we recorded the trailer' };
+  // Anterior: cover '/assets/img/projeto-alem/diario.webp', pagina '/projeto-alem/diario/', label 'Projeto Além', pt 'Como gravamos o trailer', en 'How we recorded the trailer'.
+  var DEVLOG = { youtube: null, cover: '/assets/img/nova-era/diario.webp', pagina: '/nova-era/diario/', label: 'Nova Era: Land of Empires',
+    pt: 'Uma cidade por cena', en: 'One city per scene' };
   var TRAILERS = [
+    { game: 'Nova Era: Land of Empires', kind: 'trailer', youtube: null, arquivo: '/assets/video/nova-era-trailer.mp4', cover: '/assets/img/nova-era/capa-trailer.webp' },
     { game: 'Projeto Além', kind: 'trailer', youtube: null, arquivo: '/assets/video/projeto-alem-trailer.mp4', cover: '/assets/img/projeto-alem/capa-trailer.webp' },
     { game: 'Fallstate: Claim the World', kind: 'trailer', youtube: null, cover: null },
     { game: 'Rare Minerals Inc.', kind: 'gameplay', youtube: null, cover: null },
@@ -70,6 +82,7 @@
   // Projetos publicos (secao Bastidores): [titulo, etapa] em cada idioma e progresso em %.
   // Textos vindos do design: ajuste para o andamento real. Sem `pct`, a barra nao aparece.
   var WIP = [
+    { game: 'Nova Era: Land of Empires', icon: '/assets/img/nova-era/icone.webp', pt: ['Novo jogo de estratégia', 'Em desenvolvimento'], en: ['New strategy game', 'In development'] },
     { game: 'Projeto Além', icon: '/assets/img/projeto-alem/icone.webp', pt: ['Novo jogo de espaço aberto', 'Em desenvolvimento'], en: ['New open space game', 'In development'] },
     { game: 'Rare Minerals Inc.', icon: '/assets/img/games/rare-minerals-icon.png', pt: ['Versão 2.0 · Bioma Vulcânico', 'Beta'], en: ['Version 2.0 · Volcanic Biome', 'Beta'], pct: 82 },
     { game: 'Fallstate', icon: '/assets/img/games/fallstate-icon.png', pt: ['Atualização 1.4 · Alianças', 'Produção'], en: ['Update 1.4 · Alliances', 'Production'], pct: 64 },

@@ -17,6 +17,8 @@
       nlBtn: 'Inscrever', nlDone: 'Inscrito ✓', nlNote: 'Sem spam. Cancele quando quiser.', nlOk: 'Pronto! Você vai receber nossa próxima edição.',
       nlErr: 'Digite um e-mail válido.', noVideo: 'Vídeo ainda não publicado.', coverSoon: 'Capa em breve',
       statusLabel: 'Situação', read: 'Ler', gamePage: 'Conhecer o jogo', watchTrailer: 'Ver o trailer',
+      neKicker: 'Novo jogo', neTitle: 'Nova Era: Land of Empires', neText: 'Estamos fazendo um jogo de estratégia que começa numa vila medieval e termina nos anos 1940. Você constrói, planta, treina tropas e defende tudo isso.',
+      neC1: 'Cuide da vila', neC1t: 'Lavoura, gado, lenha e obra. Cada morador tem um serviço.', neC2: 'Mude de era', neC2t: 'Da Idade Média aos anos 1940, com casas, roupas e tropas novas.', neC3: 'Aguente o cerco', neC3t: 'Muralhas, torres e canhões. O que quebrar, dá para consertar.',
       paKicker: 'Novo jogo', paTitle: 'Projeto Além', paText: 'Estamos fazendo um jogo de espaço aberto. Você vive a aventura que quiser e constrói as naves, bases e mecanismos que imaginar.',
       paC1: 'Construa', paC1t: 'Naves, bases e veículos, bloco por bloco, por fora e por dentro.', paC2: 'Explore', paC2t: 'Do espaço ao chão do deserto, com estações e asteroides no caminho.', paC3: 'Enfrente', paC3t: 'Piratas, naves enormes e o estrago que cada tiro deixa.', paCredit: 'Imagem do céu:' },
     en: { seeGame: 'View game', ourGames: 'Our games', hint: '← → to browse · Enter to open', hintM: 'Swipe to switch · tap to open',
@@ -30,6 +32,8 @@
       nlBtn: 'Subscribe', nlDone: 'Subscribed ✓', nlNote: 'No spam. Unsubscribe anytime.', nlOk: 'Done! You will get our next issue.',
       nlErr: 'Enter a valid email.', noVideo: 'Video not published yet.', coverSoon: 'Cover coming soon',
       statusLabel: 'Status', read: 'Read', gamePage: 'About the game', watchTrailer: 'Watch the trailer',
+      neKicker: 'New game', neTitle: 'Nova Era: Land of Empires', neText: 'We are making a strategy game that starts in a medieval village and ends in the 1940s. You build, farm, train troops and defend all of it.',
+      neC1: 'Run the village', neC1t: 'Crops, cattle, firewood and building sites. Every villager has a job.', neC2: 'Change eras', neC2t: 'From the Middle Ages to the 1940s, with new houses, clothes and troops.', neC3: 'Hold the siege', neC3t: 'Walls, towers and cannons. Whatever breaks can be repaired.',
       paKicker: 'New game', paTitle: 'Projeto Além', paText: 'We are making an open space game. Live whatever adventure you like and build the ships, bases and machinery you can think of.',
       paC1: 'Build', paC1t: 'Ships, bases and vehicles, block by block, inside and out.', paC2: 'Explore', paC2t: 'From space down to the desert floor, with stations and asteroids along the way.', paC3: 'Fight', paC3t: 'Pirates, huge ships and the damage every shot leaves behind.', paCredit: 'Sky imagery:' }
   });
@@ -168,6 +172,7 @@
   function pintarSecoes() {
     var d = C.DEVLOG, wip = C.WIP || [], trailers = C.TRAILERS || [];
     var n = 1;
+    $('neNum').textContent = String(n++).padStart(2, '0');
     $('paNum').textContent = String(n++).padStart(2, '0');
     $('bastidores').hidden = !(d || wip.length);
     if (!$('bastidores').hidden) {
@@ -305,9 +310,11 @@
     $('videoModal').addEventListener('click', function (e) {
       if (e.target === $('videoModal') || e.target.closest('[data-fechar-video]')) fecharVideo();
     });
-    $('paPlay').addEventListener('click', function () {
-      var t = C.TRAILERS.filter(function (x) { return x.game === 'Projeto Além'; })[0];
-      abrirVideo('Projeto Além · ' + FAS.t('trailer'), t.youtube, t.arquivo, t.cover);
+    [['nePlay', 'Nova Era: Land of Empires'], ['paPlay', 'Projeto Além']].forEach(function (p) {
+      $(p[0]).addEventListener('click', function () {
+        var t = C.TRAILERS.filter(function (x) { return x.game === p[1]; })[0];
+        abrirVideo(p[1] + ' · ' + FAS.t('trailer'), t.youtube, t.arquivo, t.cover);
+      });
     });
     $('devlogPlay').addEventListener('click', function () {
       if (C.DEVLOG.pagina) { location.href = C.DEVLOG.pagina; return; }
